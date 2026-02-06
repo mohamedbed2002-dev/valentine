@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine?</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    text-align: center;
+    margin: 0;
+    padding: 40px 20px;
+    overflow: hidden;
+    height: 100vh;
+}
+
+h1 {
+    font-size: 2.8em;
+    color: #e91e63;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 1.4em;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 80px;
+    position: relative;
+}
+
+button {
+    font-size: 1.4em;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+.yes {
+    background: #4caf50;
+    color: white;
+}
+
+.yes:hover {
+    transform: scale(1.1);
+}
+
+.no {
+    background: #f44336;
+    color: white;
+    position: absolute;
+}
+
+.message {
+    display: none;
+    margin-top: 40px;
+    font-size: 2em;
+    color: #e91e63;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.floating {
+    position: absolute;
+    font-size: 2em;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-100px); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Will You Be My Valentine? 💘</h1>
+<p>My dearest Ihssane, will you make me the happiest person alive?</p>
+
+<div class="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn">No 💔</button>
+</div>
+
+<div class="message" id="message">
+    Yeeeeey! I love you my queen Ihssane sooo much! 🐻🌸💖
+</div>
+
+<script>
+const emojis = ["🌸","❤️","🐻","⭐","🦄"];
+
+function createFloatingEmoji() {
+    const el = document.createElement("div");
+    el.className = "floating";
+    el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.animationDuration = (2 + Math.random() * 3) + "s";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 4000);
+}
+
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+    for (let i = 0; i < 40; i++) {
+        setTimeout(createFloatingEmoji, i * 100);
+    }
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
